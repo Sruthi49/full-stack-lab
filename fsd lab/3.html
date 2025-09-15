@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Semantic HTML Example</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      line-height: 1.6;
+    }
+    header, footer {
+      background: #333;
+      color: white;
+      padding: 1rem;
+      text-align: center;
+    }
+    nav {
+      background: #555;
+      padding: 0.5rem;
+      text-align: center;
+    }
+    nav a {
+      color: white;
+      margin: 0 1rem;
+      text-decoration: none;
+      font-weight: bold;
+    }
+    main {
+      display: flex;
+      margin: 1rem;
+    }
+    article {
+      flex: 3;
+      margin-right: 1rem;
+      padding: 1rem;
+      background: #f4f4f4;
+      border-radius: 5px;
+    }
+    aside {
+      flex: 1;
+      background: #ddd;
+      padding: 1rem;
+      border-radius: 5px;
+    }
+    figure {
+      margin: 0;
+      padding: 0;
+    }
+    figcaption {
+      font-style: italic;
+      font-size: 0.9rem;
+      color: #555;
+    }
+    section {
+      margin-bottom: 1rem;
+    }
+    .highlight {
+      background-color: yellow;
+      font-weight: bold;
+    }
+    span {
+      color: #d6336c;
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>My Awesome Website</h1>
+    <p>Learning semantic HTML tags</p>
+  </header>
+
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#blog">Blog</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </nav>
+
+  <main>
+    <article>
+      <header>
+        <h2>Exploring Semantic HTML</h2>
+        <p>Published on <span>August 4, 2025</span> by <span class="highlight">ChatGPT</span></p>
+      </header>
+
+      <section>
+        <p>Semantic tags provide meaning to the structure of a webpage. For example, the <code>&lt;article&gt;</code> tag represents a self-contained piece of content.</p>
+      </section>
+
+      <section>
+        <figure>
+          <img src="https://via.placeholder.com/600x200" alt="Example of semantic tags" width="100%" />
+          <figcaption>Figure 1: Illustration of semantic HTML structure.</figcaption>
+        </figure>
+      </section>
+
+      <section>
+        <p>Within the article, we can have multiple sections, headers, and even <span>inline elements</span> like this one.</p>
+      </section>
+
+      <footer>
+        <p>Article footer: Comments and sharing options could go here.</p>
+      </footer>
+    </article>
+
+    <aside>
+      <h3>Related</h3>
+      <div>
+        <p>Check out these topics:</p>
+        <ul>
+          <li><a href="#">CSS Basics</a></li>
+          <li><a href="#">JavaScript Fundamentals</a></li>
+          <li><a href="#">Web Accessibility</a></li>
+        </ul>
+      </div>
+    </aside>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 My Awesome Website</p>
+  </footer>
+
+</body>
+</html>
