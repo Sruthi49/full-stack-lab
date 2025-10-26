@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>JavaScript Functions and Events</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f3f3f3;
+      text-align: center;
+      margin-top: 30px;
+    }
+    .container {
+      background: white;
+      padding: 20px;
+      width: 400px;
+      margin: auto;
+      border-radius: 10px;
+      box-shadow: 0px 0px 10px gray;
+    }
+    input[type="text"], input[type="email"], input[type="tel"] {
+      width: 90%;
+      padding: 8px;
+      margin: 8px 0;
+    }
+    button {
+      background-color: #0078d4;
+      color: white;
+      padding: 8px 16px;
+      margin: 5px;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #005fa3;
+    }
+    #result {
+      margin-top: 15px;
+      font-weight: bold;
+      color: #333;
+    }
+    h2 {
+      color: #0078d4;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>JavaScript Functions and Events</h2>
+    <label>Enter a Number:</label><br>
+    <input type="text" id="num" placeholder="Enter a number"><br>
+
+    <button onclick="findFactorial()">Factorial</button>
+    <button onclick="generateFibonacci()">Fibonacci</button>
+    <button onclick="findPrimes()">Prime Numbers</button>
+    <button onclick="checkPalindrome()">Palindrome</button>
+
+    <div id="result"></div>
+  </div>
+
+  <br><br>
+
+  <div class="container">
+    <h2>Registration Form Validation</h2>
+    <form onsubmit="return validateForm()">
+      <input type="text" id="name" placeholder="Enter Name"><br>
+      <input type="tel" id="mobile" placeholder="Enter Mobile Number"><br>
+      <input type="email" id="email" placeholder="Enter Email"><br>
+      <button type="submit">Submit</button>
+    </form>
+    <div id="validationResult"></div>
+  </div>
+
+  <script>
+    // Function i: Factorial
+    function findFactorial() {
+      let n = parseInt(document.getElementById("num").value);
+      if (isNaN(n) || n < 0) {
+        document.getElementById("result").innerHTML = "Please enter a valid positive number!";
+        return;
+      }
+      let fact = 1;
+      for (let i = 1; i <= n; i++) {
+        fact *= i;
+      }
+      document.getElementById("result").innerHTML = "Factorial of " + n + " is " + fact;
+    }
+
+    // Function ii: Fibonacci
+    function generateFibonacci() {
+      let n = parseInt(document.getElementById("num").value);
+      if (isNaN(n) || n <= 0) {
+        document.getElementById("result").innerHTML = "Please enter a positive number!";
+        return;
+      }
+      let fib = [0, 1];
+      for (let i = 2; i < n; i++) {
+        fib[i] = fib[i - 1] + fib[i - 2];
+      }
+      document.getElementById("result").innerHTML = "Fibonacci Series up to " + n + ": " + fib.slice(0, n).join(", ");
+    }
+
+    // Function iii: Prime Numbers
+    function findPrimes() {
+      let n = parseInt(document.getElementById("num").value);
+      if (isNaN(n) || n <= 1) {
+        document.getElementById("result").innerHTML = "Enter a number greater than 1!";
+        return;
+      }
+      let primes = [];
+      for (let i = 2; i <= n; i++) {
+        let isPrime = true;
+        for (let j = 2; j <= Math.sqrt(i); j++) {
+          if (i % j === 0) {
+            isPrime = false;
+            break;
+          }
+        }
+        if (isPrime) primes.push(i);
+      }
+      document.getElementById("result").innerHTML = "Prime numbers up to " + n + ": " + primes.join(", ");
+    }
+
+    // Function iv: Palindrome
+    function checkPalindrome() {
+      let num = document.getElementById("num").value;
+      if (num === "") {
+        document.getElementById("result").innerHTML = "Please enter a number!";
+        return;
+      }
+      let rev = num.split("").reverse().join("");
+      if (num === rev) {
+        document.getElementById("result").innerHTML = num + " is a Palindrome!";
+      } else {
+        document.getElementById("result").innerHTML = num + " is NOT a Palindrome!";
+      }
+    }
+
+    // Registration form validation
+    function validateForm() {
+      let name = document.getElementById("name").value.trim();
+      let mobile = document.getElementById("mobile").value.trim();
+      let email = document.getElementById("email").value.trim();
+      let result = "";
+
+      // i. Name validation
+      let namePattern = /^[A-Za-z][A-Za-z0-9]{5,}$/;
+      if (!namePattern.test(name)) {
+        result += "❌ Name must start with a letter and be at least 6 characters long.<br>";
+      }
+
+      // ii. Mobile validation
+      let mobilePattern = /^[0-9]{10}$/;
+      if (!mobilePattern.test(mobile)) {
+        result += "❌ Mobile number must contain exactly 10 digits.<br>";
+      }
+
+      // iii. Email validation
+      let emailPattern = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-z]{2,}$/;
+      if (!emailPattern.test(email)) {
+        result += "❌ Invalid email format.<br>";
+      }
+
+      if (result === "") {
+        document.getElementById("validationResult").innerHTML = "✅ Registration Successful!";
+        return false; // prevent form reload
+      } else {
+        document.getElementById("validationResult").innerHTML = result;
+        return false;
+      }
+    }
+  </script>
+
+</body>
+</html>
